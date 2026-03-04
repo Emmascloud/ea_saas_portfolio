@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Adeoba Emmanuel Tosin SaaS Portfolio
+
+A modern Full Stack SaaS Portfolio built with Next.js, React, TypeScript, and Tailwind CSS, showcasing scalable backend architecture with Django and Django REST Framework and production-ready frontend systems.
+
+This project demonstrates real-world SaaS engineering capabilities including authentication systems, REST API architecture, modular backend structure, and clean responsive frontend design.
+
+---
+
+## Live Features
+
+- Modern SaaS-style landing page  
+- Animated gradient hero section  
+- Glassmorphism skill cards  
+- Interactive project showcase with image overlays  
+- Fully responsive layout for mobile and desktop  
+- Professional contact section with direct email integration  
+- Optimized image handling using Next.js Image component  
+- SEO-optimized metadata  
+
+---
+
+## Tech Stack
+
+- Next.js  
+- React  
+- TypeScript  
+- Tailwind CSS  
+- Django  
+- Django REST Framework  
+- PostgreSQL  
+
+---
+
+## Project Structure
+
+app/            Main routing and layout  
+public/         Static assets and project images  
+globals.css     Tailwind global styling  
+layout.tsx      Global layout and navigation  
+page.tsx        Landing page sections  
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Clone the Repository
+
+```bash
+git clone https://github.com/dbtosine234/ea_saas_portfolio.git
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+This project is optimized for deployment on Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push your repository to GitHub  
+2. Import the repository into Vercel  
+3. Deploy with zero configuration  
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Contact
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Email  
+dbtosine4real@gmail.com  
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub  
+https://github.com/dbtosine234  
+
+X  
+https://x.com/dbtosine  
+
+LinkedIn  
+https://linkedin.com/in/emmanuel-tosin  
+
+Discord  
+emmascloud  
+
+---
+
+## Author
+
+Adeoba Emmanuel Tosin  
+Full Stack SaaS Engineer  
+
+Building scalable backend systems and modern frontend architectures for production-ready applications.
