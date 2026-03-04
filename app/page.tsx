@@ -38,8 +38,8 @@ export default function Home() {
 
         {/* Floating Tech Icons */}
         <div className="absolute top-10 left-5 animate-float"><Image src="/icons/python.png" alt="Python" width={40} height={40} /></div>
-        <div className="absolute top-32 right-10 animate-float animation-delay-500"><Image src="/icons/react.png" alt="React" width={50} height={50} /></div>
-        <div className="absolute bottom-10 left-20 animate-float animation-delay-1000"><Image src="/icons/django.png" alt="Django" width={45} height={45} /></div>
+       {/* <div className="absolute top-32 right-10 animate-float animation-delay-500"><Image src="/icons/react.png" alt="React" width={50} height={50} /></div>
+        <div className="absolute bottom-10 left-20 animate-float animation-delay-1000"><Image src="/icons/django.png" alt="Django" width={45} height={45} /></div> */}
 
         <div className="bg-slate-900/70 backdrop-blur-xl rounded-3xl p-12 text-center shadow-2xl shadow-blue-600/40">
           <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
@@ -88,12 +88,102 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CONTACT */}
-      <section className="text-center py-24 border-t border-slate-800">
-        <h2 className="text-4xl font-bold mb-6">Let’s Build Scalable SaaS Products</h2>
-        <p className="text-slate-400 mb-6">Available for long-term remote contracts.</p>
-        <p className="text-blue-400 text-xl font-semibold">+2348068539769</p>
-      </section>
+     {/* CONTACT */}
+<section
+  id="contact"
+  className="max-w-6xl mx-auto px-6 md:px-20 py-24 border-t border-slate-800"
+>
+  <div className="text-center mb-16">
+    <h2 className="text-4xl font-bold mb-6">
+      Let’s Build Scalable SaaS Products
+    </h2>
+    <p className="text-slate-400">
+      Available for remote contracts, collaborations, and SaaS architecture consulting.
+    </p>
+  </div>
+
+  <div className="grid md:grid-cols-2 gap-10">
+
+    {/* Email Card */}
+    <a
+      href="mailto:dbtosine4real@gmail.com"
+      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
+    >
+      <h3 className="text-xl font-semibold mb-2 text-blue-400">
+        📩 Email Me
+      </h3>
+      <p className="text-slate-300 break-all">
+        dbtosine4real@gmail.com
+      </p>
+    </a>
+
+    {/* Phone */}
+    <a
+      href="tel:+2348068539769"
+      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
+    >
+      <h3 className="text-xl font-semibold mb-2 text-blue-400">
+        📞 Call / WhatsApp
+      </h3>
+      <p className="text-slate-300">
+        +2348068539769
+      </p>
+    </a>
+
+    {/* GitHub */}
+    <a
+      href="https://github.com/dbtosine234"
+      target="_blank"
+      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
+    >
+      <h3 className="text-xl font-semibold mb-2 text-blue-400">
+        💻 GitHub
+      </h3>
+      <p className="text-slate-300">
+        @dbtosine234
+      </p>
+    </a>
+
+    {/* X (Twitter) */}
+    <a
+      href="https://x.com/dbtosine"
+      target="_blank"
+      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
+    >
+      <h3 className="text-xl font-semibold mb-2 text-blue-400">
+        🐦 X (Twitter)
+      </h3>
+      <p className="text-slate-300">
+        @dbtosine
+      </p>
+    </a>
+
+    {/* LinkedIn */}
+    <a
+      href="https://linkedin.com/in/emmanuel-tosin"
+      target="_blank"
+      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
+    >
+      <h3 className="text-xl font-semibold mb-2 text-blue-400">
+        🔗 LinkedIn
+      </h3>
+      <p className="text-slate-300">
+        @emmanuel tosin
+      </p>
+    </a>
+
+    {/* Discord */}
+    <div className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800">
+      <h3 className="text-xl font-semibold mb-2 text-blue-400">
+        🎮 Discord
+      </h3>
+      <p className="text-slate-300">
+        @emmascloud
+      </p>
+    </div>
+
+  </div>
+</section>
     </main>
   );
 }
