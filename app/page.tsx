@@ -140,7 +140,7 @@ export default function Home() {
         💻 GitHub
       </h3>
       <p className="text-slate-300">
-        @dbtosine234
+        @emmascloud
       </p>
     </a>
 
@@ -154,7 +154,7 @@ export default function Home() {
         🐦 X (Twitter)
       </h3>
       <p className="text-slate-300">
-        @dbtosine
+        @emmascloud
       </p>
     </a>
 
