@@ -1,189 +1,38 @@
-import Link from "next/link";
-import Image from "next/image";
+'use client';
+import { useState } from 'react';
 
+const projects = [
+  { name: 'KingdomSuit', type: 'Church management SaaS', image: '/projects/kingdomsuit.png', number: '01', color: 'blue', summary: 'A connected ministry workspace that helps churches organise people, coordinate activities and manage day-to-day administration.', challenge: 'Church teams often depend on disconnected spreadsheets, messaging groups and manual processes.', solution: 'KingdomSuit brings member management, ministry activities, attendance, events and giving into one role-aware workspace.', features: ['Member records and role-based access', 'Service, event and attendance coordination', 'Giving workflows and administration', 'Multi-tenant SaaS foundation'], stack: ['Django', 'React', 'PostgreSQL', 'REST API'], href: 'https://kingdomsuit.com' },
+  { name: 'AlphaScout', type: 'AI-powered Web3 research agent', image: '/projects/alphascout.png', number: '02', color: 'cyan', summary: 'An AI agent that scans newly launched token pairs, surfaces risk signals and prepares structured research briefs for users.', challenge: 'New token markets move quickly, and users need clear, evidence-led information before spending time on a chart.', solution: 'AlphaScout combines live DexScreener market data with an agent workflow to inspect token pairs, identify risk flags and draft due-diligence briefs.', features: ['New token discovery by chain and pair age', 'Liquidity, volume and market activity analysis', 'Risk-tier classification and visible flags', 'Research briefs through Telegram and web'], stack: ['Python', 'Aomi SDK 8', 'DexScreener API', 'Telegram'], href: '' },
+  { name: 'Phovara Campus', type: 'Academic companion platform', image: '/projects/phovara-campus.png', number: '03', color: 'violet', summary: 'A student-focused learning companion designed to make academic life easier to navigate, organise and manage.', challenge: 'Students can struggle to find course guidance, learning resources, tutor information, class links and assignment deadlines across different systems.', solution: 'Phovara Campus brings practical student support and learning tools together in a single, accessible experience.', features: ['Student starter and LMS navigation guides', 'Tutor directory and course communities', 'Assignment planning and learning resources', 'CBT practice with past questions'], stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'], href: '' },
+  { name: 'PSMF', type: 'Community platform', image: '/projects/psmf.png', number: '04', color: 'pink', summary: 'A digital community experience for Peculiar Single and Married Forum, supporting member connection and shared activities.', challenge: 'Community engagement needs a more organised space than scattered conversations and manual coordination.', solution: 'A community-oriented web experience with member-focused interactions and a visual dashboard for keeping people connected.', features: ['Community member experience', 'Feed and conversation areas', 'Member profiles and birthday visibility', 'Responsive mobile-first interface'], stack: ['Django', 'React', 'PostgreSQL', 'REST API'], href: '' },
+  { name: 'Rowam', type: 'Seminary management platform', image: '/projects/rowam.png', number: '05', color: 'indigo', summary: 'A school-of-ministry platform built to support seminary admissions, academic tracks and student administration.', challenge: 'A ministry training institution needs clear programme information and dependable digital processes for students and administrators.', solution: 'Rowam provides a public-facing school website alongside a structured application and student-management foundation.', features: ['Programme and track presentation', 'Student application and enrolment flows', 'Academic timetable and course structure', 'Backend foundation for student administration'], stack: ['Next.js', 'Django REST Framework', 'PostgreSQL', 'JWT'], href: '' }
+];
+const skills = [
+  { title: 'Frontend engineering', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
+  { title: 'Backend & data', items: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'REST APIs', 'JWT'] },
+  { title: 'AI & integrations', items: ['Aomi SDK', 'AI agent workflows', 'Telegram bots', 'Third-party APIs'] },
+  { title: 'Delivery & infrastructure', items: ['Git & GitHub', 'Vercel', 'AWS EC2', 'Linux', 'Nginx', 'SCADA / WinCC'] }
+];
 export default function Home() {
-  const skills = [
-    "Python / Django / DRF",
-    "React / Next.js",
-    "PostgreSQL",
-    "Authentication Systems",
-    "REST API Architecture",
-    "Cloud-Ready SaaS Systems",
-  ];
-
-  const projects = [
-    {
-      title: "EA Moto Intel",
-      desc: "Automobile intelligence SaaS platform with role-based authentication and modular architecture.",
-      img: "/images/ea-moto.png", // PNG file
-    },
-    {
-      title: "Light of the World Ministry",
-      desc: "Dynamic web management system with scalable backend structure.",
-      img: "/images/ministry.png",
-    },
-    {
-      title: "Peculiar Forum",
-      desc: "Community SaaS platform with messaging, topic creation and REST architecture.",
-      img: "/images/forum.png",
-    },
-  ];
-
-  return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white">
-
-      {/* HERO */}
-      <section className="relative max-w-6xl mx-auto px-6 md:px-20 py-24">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 animate-gradient-x opacity-30"></div>
-
-        {/* Floating Tech Icons */}
-        <div className="absolute top-10 left-5 animate-float"><Image src="/icons/python.png" alt="Python" width={40} height={40} /></div>
-       {/* <div className="absolute top-32 right-10 animate-float animation-delay-500"><Image src="/icons/react.png" alt="React" width={50} height={50} /></div>
-        <div className="absolute bottom-10 left-20 animate-float animation-delay-1000"><Image src="/icons/django.png" alt="Django" width={45} height={45} /></div> */}
-
-        <div className="bg-slate-900/70 backdrop-blur-xl rounded-3xl p-12 text-center shadow-2xl shadow-blue-600/40">
-          <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-            Adeoba Emmanuel Tosin
-          </h1>
-          <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-8">
-            Full-Stack SaaS Engineer building scalable backend systems with Django
-            and production-ready frontend architecture using Next.js.
-          </p>
-          <div className="flex justify-center gap-6">
-            <a href="#projects" className="bg-blue-600 hover:bg-blue-700 transition-all duration-300 px-8 py-4 rounded-xl font-semibold shadow-lg shadow-blue-600/30 hover:scale-105">
-              View Case Studies
-            </a>
-            <a href="tel:+2348068539769" className="border border-slate-600 hover:border-white transition-all duration-300 px-8 py-4 rounded-xl">
-              Contact Me
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SKILLS */}
-      <section className="max-w-6xl mx-auto px-6 md:px-20 py-20">
-        <h2 className="text-3xl font-bold mb-12 text-center">Core Technologies</h2>
-        <div className="grid md:grid-cols-3 gap-8">
-          {skills.map((skill, i) => (
-            <div key={i} className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 transition-all duration-300 hover:scale-105">
-              <p className="text-slate-300 font-medium">{skill}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* PROJECTS */}
-      <section id="projects" className="max-w-6xl mx-auto px-6 md:px-20 py-20">
-        <h2 className="text-3xl font-bold mb-16 text-center">SaaS Case Studies</h2>
-        <div className="grid md:grid-cols-2 gap-12">
-          {projects.map((project, i) => (
-            <div key={i} className="relative group rounded-2xl overflow-hidden shadow-lg shadow-black/50 border border-slate-800 hover:shadow-2xl hover:shadow-blue-600/20 transition-all duration-300">
-              <Image src={project.img} alt={project.title} width={600} height={400} className="w-full h-64 object-cover group-hover:scale-105 transition-all duration-500"/>
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col justify-end p-6 transition-all duration-300">
-                <h3 className="text-2xl font-semibold text-white mb-2">{project.title}</h3>
-                <p className="text-slate-300">{project.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-     {/* CONTACT */}
-<section
-  id="contact"
-  className="max-w-6xl mx-auto px-6 md:px-20 py-24 border-t border-slate-800"
->
-  <div className="text-center mb-16">
-    <h2 className="text-4xl font-bold mb-6">
-      Let’s Build Scalable SaaS Products
-    </h2>
-    <p className="text-slate-400">
-      Available for remote contracts, collaborations, and SaaS architecture consulting.
-    </p>
-  </div>
-
-  <div className="grid md:grid-cols-2 gap-10">
-
-    {/* Email Card */}
-    <a
-      href="mailto:dbtosine4real@gmail.com"
-      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
-    >
-      <h3 className="text-xl font-semibold mb-2 text-blue-400">
-        📩 Email Me
-      </h3>
-      <p className="text-slate-300 break-all">
-        dbtosine4real@gmail.com
-      </p>
-    </a>
-
-    {/* Phone */}
-    <a
-      href="tel:+2348068539769"
-      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
-    >
-      <h3 className="text-xl font-semibold mb-2 text-blue-400">
-        📞 Call / WhatsApp
-      </h3>
-      <p className="text-slate-300">
-        +2348068539769
-      </p>
-    </a>
-
-    {/* GitHub */}
-    <a
-      href="https://github.com/dbtosine234"
-      target="_blank"
-      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
-    >
-      <h3 className="text-xl font-semibold mb-2 text-blue-400">
-        💻 GitHub
-      </h3>
-      <p className="text-slate-300">
-        @emmascloud
-      </p>
-    </a>
-
-    {/* X (Twitter) */}
-    <a
-      href="https://x.com/dbtosine"
-      target="_blank"
-      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
-    >
-      <h3 className="text-xl font-semibold mb-2 text-blue-400">
-        🐦 X (Twitter)
-      </h3>
-      <p className="text-slate-300">
-        @emmascloud
-      </p>
-    </a>
-
-    {/* LinkedIn */}
-    <a
-      href="https://linkedin.com/in/emmanuel-tosin"
-      target="_blank"
-      className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800 hover:border-blue-500 hover:scale-105 transition-all duration-300"
-    >
-      <h3 className="text-xl font-semibold mb-2 text-blue-400">
-        🔗 LinkedIn
-      </h3>
-      <p className="text-slate-300">
-        @emmanuel tosin
-      </p>
-    </a>
-
-    {/* Discord */}
-    <div className="bg-slate-900/70 backdrop-blur-lg p-8 rounded-2xl border border-slate-800">
-      <h3 className="text-xl font-semibold mb-2 text-blue-400">
-        🎮 Discord
-      </h3>
-      <p className="text-slate-300">
-        @emmascloud
-      </p>
-    </div>
-
-  </div>
-</section>
-    </main>
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeProject, setActiveProject] = useState<number | null>(null);
+  return <main>
+    <header className="nav-wrap"><nav className="nav container" aria-label="Main navigation">
+      <a className="brand" href="#home" aria-label="Emmanuel Adeoba home"><span className="brand-mark">EA<span>.</span></span><span className="brand-name">EMMANUEL ADEOBA<small>FULL-STACK SOFTWARE ENGINEER</small></span></a>
+      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}><span/><span/></button>
+      <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}><a onClick={() => setMenuOpen(false)} href="#work">Work</a><a onClick={() => setMenuOpen(false)} href="#about">About</a><a onClick={() => setMenuOpen(false)} href="#stack">Stack</a><a onClick={() => setMenuOpen(false)} href="#contact">Contact</a><a className="nav-cta" href="https://github.com/DbTosine234" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></div>
+    </nav></header>
+    <section className="hero container" id="home"><div className="hero-copy"><div className="eyebrow"><span className="status-dot"/> AVAILABLE FOR SELECT PROJECTS</div><h1>I build digital products that <span>move ideas forward.</span></h1><p className="hero-lead">I’m Emmanuel Adeoba, a full-stack software engineer focused on building practical SaaS platforms, intelligent tools and thoughtful web experiences.</p><div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <span>↗</span></a><a className="button button-quiet" href="#contact">Let’s talk <span>→</span></a></div><div className="hero-meta"><span><i/> Product-minded engineering</span><span><i/> Frontend to backend</span><span><i/> Nigeria · Working globally</span></div></div>
+      <div className="hero-art" aria-label="Abstract illustration representing connected software systems"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="core-card"><span className="core-label">BUILD / SHIP / IMPROVE</span><div className="core-symbol">EA<span>.</span></div><div className="core-caption">Ideas into<br/>working software.</div></div><div className="float-chip chip-a"><span className="chip-icon">⌘</span> Full-stack</div><div className="float-chip chip-b"><span className="chip-icon">✳</span> AI-powered</div><div className="float-chip chip-c"><span className="chip-icon">◈</span> SaaS products</div><div className="spark spark-a"/><div className="spark spark-b"/></div><div className="hero-bottom"><span>SELECTED WORK — 2025 / 2026</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+    </section>
+    <section className="intro-band"><div className="container intro-inner"><p className="section-kicker">THE WAY I THINK ABOUT SOFTWARE</p><h2>Good technology should make<br className="desktop-only"/> complicated things feel <em>simple.</em></h2><p>I work across product thinking, interface design and engineering to turn real-world problems into dependable digital experiences.</p></div></section>
+    <section className="work-section container" id="work"><div className="section-heading"><div><p className="section-kicker">SELECTED PROJECTS <span> / 01—05</span></p><h2>Built with purpose.<br/><em>Designed to work.</em></h2></div><p className="heading-note">A selection of platforms and products I’ve designed, developed or helped bring to life.</p></div><div className="project-grid">{projects.map((project, index) => <article className={`project-card project-${project.color}`} key={project.name}><button className="project-visual" onClick={() => setActiveProject(index)} aria-label={`View ${project.name} project details`}><img src={project.image} alt={`${project.name} website screenshot`} loading={index < 2 ? 'eager' : 'lazy'}/><span className="visual-overlay"><span>VIEW CASE STUDY ↗</span></span></button><div className="project-info"><div className="project-topline"><span>{project.type}</span><span>{project.number} / 05</span></div><div className="project-title-row"><h3>{project.name}</h3><button className="round-arrow" onClick={() => setActiveProject(index)} aria-label={`Open ${project.name} details`}>↗</button></div><p>{project.summary}</p><div className="tag-row">{project.stack.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
+    <section className="about-section" id="about"><div className="container about-grid"><div className="about-heading"><p className="section-kicker">A LITTLE ABOUT ME</p><h2>Engineer’s mindset.<br/><em>Builder’s energy.</em></h2><div className="about-stamp"><span>EA</span><small>CURIOUS BY<br/>DEFAULT</small></div></div><div className="about-copy"><p className="about-large">I enjoy building software that solves practical problems — from the first product idea to the interface, backend logic and deployment.</p><p>My path combines software engineering with hands-on experience in industrial production and operations. That background shaped how I approach technology: understand the process, identify the friction, then build something useful, reliable and clear.</p><p>Today, I work with modern web technologies, APIs and AI integrations to create products for communities, businesses, education and emerging digital markets.</p><a className="text-link" href="https://github.com/DbTosine234" target="_blank" rel="noreferrer">Explore my GitHub <span>↗</span></a></div></div></section>
+    <section className="stack-section container" id="stack"><div className="section-heading stack-heading"><div><p className="section-kicker">TOOLS I WORK WITH</p><h2>The right tools<br/><em>for the right problem.</em></h2></div><p className="heading-note">A practical toolkit across interface development, backend systems, integrations and deployment.</p></div><div className="stack-grid">{skills.map((group, i) => <div className="stack-card" key={group.title}><div className="stack-index">0{i + 1}</div><h3>{group.title}</h3><div className="stack-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div></section>
+    <section className="approach-section"><div className="container approach-inner"><p className="section-kicker">HOW I BUILD</p><h2>From messy problem<br/>to <em>meaningful product.</em></h2><div className="process-grid"><div><b>01</b><h3>Understand</h3><p>Get close to the problem, users and constraints before choosing a solution.</p></div><div><b>02</b><h3>Design</h3><p>Shape a clear user journey and a maintainable technical foundation.</p></div><div><b>03</b><h3>Build</h3><p>Develop the product in focused iterations, from interface to backend.</p></div><div><b>04</b><h3>Improve</h3><p>Test, refine and prepare the product for real users and real-world use.</p></div></div></div></section>
+    <section className="contact-section container" id="contact"><div className="contact-card"><div className="contact-glow"/><p className="section-kicker">HAVE A PROJECT IN MIND?</p><h2>Let’s build something<br/><em>that matters.</em></h2><p className="contact-copy">Have a product idea, a team that needs an engineering partner, or a problem worth solving? I’d like to hear about it.</p><div className="contact-actions"><a className="button button-primary" href="https://github.com/DbTosine234" target="_blank" rel="noreferrer">Connect on GitHub <span>↗</span></a><a className="button button-outline" href="https://github.com/DbTosine234" target="_blank" rel="noreferrer">GitHub profile ↗</a></div></div></section>
+    <footer className="footer container"><a className="brand footer-brand" href="#home"><span className="brand-mark">EA<span>.</span></span><span className="brand-name">EMMANUEL ADEOBA<small>FULL-STACK SOFTWARE ENGINEER</small></span></a><span>© {new Date().getFullYear()} Emmanuel Adeoba. Built with intention.</span><div><a href="https://github.com/DbTosine234" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="#home">BACK TO TOP ↑</a></div></footer>
+    {activeProject !== null && <div className="modal-backdrop" role="presentation" onClick={() => setActiveProject(null)}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project details">×</button><div className="modal-image"><img src={projects[activeProject].image} alt={`${projects[activeProject].name} preview`}/></div><div className="modal-content"><p className="section-kicker">PROJECT {projects[activeProject].number} / 05 · {projects[activeProject].type}</p><h2 id="modal-title">{projects[activeProject].name}</h2><p className="modal-summary">{projects[activeProject].summary}</p><div className="modal-columns"><div><h3>The challenge</h3><p>{projects[activeProject].challenge}</p></div><div><h3>The approach</h3><p>{projects[activeProject].solution}</p></div></div><h3 className="modal-subhead">Key capabilities</h3><ul className="feature-list">{projects[activeProject].features.map(feature => <li key={feature}>{feature}</li>)}</ul><div className="tag-row modal-tags">{projects[activeProject].stack.map(tag => <span key={tag}>{tag}</span>)}</div>{projects[activeProject].href && <a className="button button-primary modal-link" href={projects[activeProject].href} target="_blank" rel="noreferrer">Visit live project ↗</a>}</div></section></div>}
+  </main>;
 }

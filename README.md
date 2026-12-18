@@ -1,104 +1,36 @@
-# Adeoba Emmanuel Tosin SaaS Portfolio
+# Emmanuel Adeoba — Portfolio
 
-A modern Full Stack SaaS Portfolio built with Next.js, React, TypeScript, and Tailwind CSS, showcasing scalable backend architecture with Django and Django REST Framework and production-ready frontend systems.
+A responsive Next.js 14 portfolio featuring five project case studies and the supplied project screenshots.
 
-This project demonstrates real-world SaaS engineering capabilities including authentication systems, REST API architecture, modular backend structure, and clean responsive frontend design.
-
----
-
-## Live Features
-
-- Modern SaaS-style landing page  
-- Animated gradient hero section  
-- Glassmorphism skill cards  
-- Interactive project showcase with image overlays  
-- Fully responsive layout for mobile and desktop  
-- Professional contact section with direct email integration  
-- Optimized image handling using Next.js Image component  
-- SEO-optimized metadata  
-
----
-
-## Tech Stack
-
-- Next.js  
-- React  
-- TypeScript  
-- Tailwind CSS  
-- Django  
-- Django REST Framework  
-- PostgreSQL  
-
----
-
-## Project Structure
-
-app/            Main routing and layout  
-public/         Static assets and project images  
-globals.css     Tailwind global styling  
-layout.tsx      Global layout and navigation  
-page.tsx        Landing page sections  
-
----
-
-## Getting Started
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/dbtosine234/ea_saas_portfolio.git
-```
-
-### Install Dependencies
+## Run locally
 
 ```bash
 npm install
-```
-
-### Run Development Server
-
-```bash
 npm run dev
 ```
 
-Open:
+Open http://localhost:3000.
 
-http://localhost:3000
+## Production build
 
----
+```bash
+npm run build
+npm start
+```
 
-## Deployment
+## Before publishing
 
-This project is optimized for deployment on Vercel.
+1. If you prefer direct email enquiries, replace the GitHub contact button in `app/page.tsx` with your verified `mailto:` address.
+2. Replace any project descriptions or technology tags that do not exactly reflect your implementation.
+3. Add verified live URLs to the `href` fields for projects when available.
+4. In `app/layout.tsx`, set your real production domain in metadata when ready.
 
-1. Push your repository to GitHub  
-2. Import the repository into Vercel  
-3. Deploy with zero configuration  
+## Deploy to Vercel
 
----
+1. Push this folder to a GitHub repository.
+2. Sign in at https://vercel.com and choose **Add New → Project**.
+3. Import the GitHub repository. Vercel detects Next.js automatically.
+4. Keep the default build command (`next build`) and output settings.
+5. Click **Deploy**. Every push to the connected production branch will trigger a new deployment.
 
-## Contact
-
-Email  
-dbtosine4real@gmail.com  
-
-GitHub  
-https://github.com/dbtosine234  
-
-X  
-https://x.com/dbtosine  
-
-LinkedIn  
-https://linkedin.com/in/emmanuel-tosin  
-
-Discord  
-emmascloud  
-
----
-
-## Author
-
-Adeoba Emmanuel Tosin  
-Full Stack SaaS Engineer  
-
-Building scalable backend systems and modern frontend architectures for production-ready applications.
+No environment variables are required for this portfolio as currently implemented.
